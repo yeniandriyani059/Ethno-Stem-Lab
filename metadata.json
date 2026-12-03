@@ -1,0 +1,6 @@
+{
+  "name": "ETHNO STEM LAB – Calung Banyumasan",
+  "description": "Laboratorium Maya IPAS Kelas V Fase C: Eksplorasi kearifan lokal Calung Banyumasan, simulasi 3D bengkel dan akustik bambu, analisis mikrofon lokal, dan pelestarian budaya Nusantara.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
