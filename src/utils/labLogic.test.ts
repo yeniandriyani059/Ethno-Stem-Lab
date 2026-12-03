@@ -321,7 +321,7 @@ test('Smart Audio Policy enforces route rules, autoplay interaction gate, cultur
   assert.equal(isRouteMusicAllowed('mission', 'create'), false);
   assert.equal(isRouteMusicAllowed('mission', 'analyze'), false);
 
-  // 3. Sebelum interaksi pertama -> menunggu interaksi (tidak melanggar kebijakan autoplay)
+  // 3. Sebelum interaksi pertama -> langsung memutar musik jika musicEnabled true (autoplay production)
   const beforeInteract = evaluateBacksoundPolicy({
     musicEnabled: true,
     userInteracted: false,
@@ -330,8 +330,8 @@ test('Smart Audio Policy enforces route rules, autoplay interaction gate, cultur
     culturalPlaying: false,
     micActive: false,
   });
-  assert.equal(beforeInteract.shouldPlay, false);
-  assert.equal(beforeInteract.status, 'waiting_interaction');
+  assert.equal(beforeInteract.shouldPlay, true);
+  assert.equal(beforeInteract.status, 'playing');
 
   // 4. Setelah interaksi di halaman pembuka -> musik diputar
   const onTitleAfterClick = evaluateBacksoundPolicy({

@@ -91,14 +91,6 @@ export function evaluateBacksoundPolicy(
     };
   }
 
-  if (!inputs.userInteracted) {
-    return {
-      shouldPlay: false,
-      status: 'waiting_interaction',
-      pauseReason: null,
-    };
-  }
-
   return {
     shouldPlay: true,
     status: 'playing',
